@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 function Ornament() {
   return <svg className="orn" viewBox="0 0 60 16" aria-hidden="true">
     <path d="M0 8h40" />
@@ -9,15 +11,15 @@ function Ornament() {
 
 function Header() {
   return <header className="head">
-    <a className="logo-link" href="/admin" aria-label="Admin login">
-      <img className="logo" src="/images/logo.png" alt="Anil Decorations logo" />
+    <a className="logo-link" href={`${BASE_URL}admin`} aria-label="Admin login">
+      <img className="logo" src={`${BASE_URL}images/logo.png`} alt="Anil Decorations logo" />
     </a>
     <div className="brand">
       <h1>Anil Garfoor Supplier</h1>
       <p className="role"><Ornament /><span>DECORATION SPECIALIST</span><Ornament /></p>
       <p className="tag">Making Your Moments More Special</p>
     </div>
-    <img className="owner" src="/images/owner.jpg" alt="Shop owner" />
+    <img className="owner" src={`${BASE_URL}images/owner.jpg`} alt="Shop owner" />
   </header>;
 }
 

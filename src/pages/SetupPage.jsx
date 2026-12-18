@@ -35,7 +35,7 @@ function SetupPage() {
   }
 
   return <div className="box">
-    <img className="mark" src="/images/logo.png" alt="Anil Decorations" />
+    <img className="mark" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Anil Decorations" />
     <h1>Create admin account</h1>
     {!account ? <form onSubmit={submit} style={{ display: 'grid', gap: 14 }}>
       <p>This creates one admin account using the username and password saved in .env.</p>
@@ -47,7 +47,7 @@ function SetupPage() {
       <div className="account"><b>Admin account</b><span>Username:</span><code>{account.username}</code><span>Password:</span><code>{account.password}</code></div>
       <button className="button light" type="button" onClick={copyCredentials}>{copied ? 'Copied' : 'Copy username and password'}</button>
       {message && <p className="message error" role="alert">{message}</p>}
-      <a className="button" href="/admin" style={{ display: 'grid', placeItems: 'center', color: '#fff', textDecoration: 'none' }}>Go to login</a>
+      <a className="button" href={`${import.meta.env.BASE_URL}admin`} style={{ display: 'grid', placeItems: 'center', color: '#fff', textDecoration: 'none' }}>Go to login</a>
     </div>}
   </div>;
 }

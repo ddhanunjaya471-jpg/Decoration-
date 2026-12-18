@@ -193,7 +193,7 @@ function Dashboard() {
 
   return <>
     <header className="top">
-      <img className="avatar" src="/admin/profile.jpg" alt="Admin profile" />
+      <img className="avatar" src={`${import.meta.env.BASE_URL}admin/profile.jpg`} alt="Admin profile" />
       <h1>Anil Garfoor Supplier</h1>
       <p>Admin: <b>{username}</b></p>
     </header>
@@ -262,7 +262,7 @@ function Dashboard() {
           </button>
         </div>}
       </section>}
-      <p><a href="/">← View website</a></p>
+      <p><a href={import.meta.env.BASE_URL}>← View website</a></p>
     </main>
   </>;
 }

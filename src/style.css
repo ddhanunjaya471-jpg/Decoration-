@@ -1,8 +1,8 @@
-@font-face{font-family:"Crimson Pro";font-weight:500;font-display:swap;src:url(/fonts/crimson-pro-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Crimson Pro";font-weight:600;font-display:swap;src:url(/fonts/crimson-pro-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Mukta;font-weight:300;font-display:swap;src:url(/fonts/mukta-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(/fonts/mukta-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(/fonts/mukta-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Crimson Pro";font-weight:500;font-display:swap;src:url(../public/fonts/crimson-pro-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Crimson Pro";font-weight:600;font-display:swap;src:url(../public/fonts/crimson-pro-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Mukta;font-weight:300;font-display:swap;src:url(../public/fonts/mukta-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(../public/fonts/mukta-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(../public/fonts/mukta-latin-600-normal.woff2) format("woff2")}
 
 :root{--green:#0d3320;--gold:#bd8a20;--line:#e6c88a;--cream:#fbf6f2;--ink:#1c1c1a}
 *{box-sizing:border-box;margin:0;padding:0}

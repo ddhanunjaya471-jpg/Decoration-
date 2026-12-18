@@ -69,7 +69,13 @@ The photo API now uses pages of up to 100 photos and returns `photos`, `page`, `
 
 Uploads are limited to 15 MB and 40 megapixels per photo, 30 attempts per client IP per hour, and two simultaneous image-processing tasks per server process. Login and setup attempts are limited per client IP across application instances using MongoDB-backed counters.
 
-## Step 4: Put it online (Render, free)
+## GitHub Pages (static website only)
+
+The GitHub Pages workflow builds the React site at the `/Decoration-/` project path and includes the saved gallery photos and public images. In the repository's **Settings > Pages**, choose **GitHub Actions** as the build and deployment source.
+
+GitHub Pages cannot run the Express API or connect to MongoDB. The public gallery uses the bundled project photos there; admin login, uploads, database-backed gallery updates, and other API operations require the Node.js deployment described below. Do not put database credentials or other secrets in `VITE_*` variables because frontend build variables are public.
+
+## Step 4: Put the full application online (Render, free)
 1. Upload this folder to a **private** GitHub repository (`.env` and `node_modules` are skipped automatically).
 2. On render.com: **New > Web Service**, pick the repository.
 3. Build command: `npm install && npm run build`   Start command: `npm start`

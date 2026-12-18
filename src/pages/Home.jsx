@@ -4,6 +4,8 @@ import {Header,Contact,Viewer} from '../components/SiteComponents.jsx';
 import savedPhotos from '../../seed/photos.json';
 const categoryPosition=Object.fromEntries(Object.keys(cats).map((key,index)=>[key,index]));
 const PHOTO_PAGE_SIZE=60;
+const BASE_URL=import.meta.env.BASE_URL;
+const STATIC_GALLERY=import.meta.env.VITE_STATIC_GALLERY==='true';
 function CategoryIcon({category}) {
   const paths = {
     all: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
@@ -34,8 +36,8 @@ function Gallery(){
      id:`saved-${index}-${photo.file}`,
      category:photo.category,
      title:photo.title,
-     file:`/seed/photos/${encodeURIComponent(photo.file)}`,
-     small:`/seed/photos/${encodeURIComponent(photo.thumb)}`,
+     file:`${BASE_URL}seed/photos/${encodeURIComponent(photo.file)}`,
+     small:`${BASE_URL}seed/photos/${encodeURIComponent(photo.thumb)}`,
    }));
    setPhotos([]);
    setPage(1);
@@ -43,6 +45,11 @@ function Gallery(){
    setError('');
    setLoading(true);
    setLoadingMore(false);
+   if(STATIC_GALLERY){
+     setPhotos(category==='all'?saved:saved.filter(photo=>photo.category===category));
+     setLoading(false);
+     return()=>{active=false;clearTimeout(retryTimer)};
+   }
    async function loadFirstPage(){
      try{
        const query=new URLSearchParams({page:'1',limit:String(PHOTO_PAGE_SIZE)});

@@ -24,6 +24,7 @@ function reactPageRoutes() {
 }
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === 'true' ? '/Decoration-/' : '/',
   plugins: [reactPageRoutes(), react()],
   publicDir: false,
   build: { outDir: 'public/build', emptyOutDir: true },
