@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code | Anil Garfoor Supplier</title>
+<style>
+  body{margin:0;background:#fbf7f1;color:#0d3320;font-family:Georgia,serif;text-align:center;padding:20px}
+  canvas{width:min(100%,360px);height:auto;box-shadow:0 6px 24px #0002;border-radius:12px}
+  input{width:min(100%,360px);padding:10px;font-size:15px;border:1px solid #bd8a20;border-radius:8px}
+  button{margin-top:14px;padding:12px 26px;font-size:16px;border:0;border-radius:30px;background:#0d3320;color:#fff}
+  p{font-family:sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<h2>Your shop QR code</h2>
+<p>Website address the QR code will open:</p>
+<input id="url" type="url" aria-label="Website address">
+<p id="msg"></p>
+<canvas id="c" width="900" height="1200" aria-label="QR poster"></canvas><br>
+<button id="save">Download poster</button>
+<script src="qrcode.js"></script>
+<script>
+const input = document.getElementById("url");
+const canvas = document.getElementById("c");
+const save = document.getElementById("save");
+const msg = document.getElementById("msg");
+const ctx = canvas.getContext("2d");
+
+// The website address = this page's address without "qr.html"
+input.value = location.protocol.startsWith("http") ? new URL("./", location.href).href : "";
+
+function text(t, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.font = size + "px Georgia, serif";
+  ctx.textAlign = "center";
+  ctx.fillText(t, 450, y, 820);
+}
+
+function draw() {
+  const url = input.value.trim();
+  const ok = /^https?:\/\/[^\s/]+\.[^\s]+$/.test(url) && !/\/\/(localhost|127\.|192\.168\.|10\.)/.test(url);
+  canvas.hidden = save.hidden = !ok;
+  msg.textContent = ok ? "" : "Paste your live website link (it starts with https://).";
+  if (!ok) return;
+
+  const qr = qrcode(0, "M");
+  qr.addData(url);
+  qr.make();
+
+  ctx.fillStyle = "#fbf7f1"; ctx.fillRect(0, 0, 900, 1200);
+  ctx.strokeStyle = "#bd8a20"; ctx.lineWidth = 6; ctx.strokeRect(30, 30, 840, 1140);
+  text("Anil Garfoor Supplier", 150, 74, "#0d3320");
+  text("DECORATION SPECIALIST", 215, 34, "#bd8a20");
+  ctx.fillStyle = "#fff"; ctx.fillRect(130, 270, 640, 640);
+
+  const count = qr.getModuleCount();
+  const cell = Math.floor(640 / (count + 8));      // 4 empty cells on each side
+  const start = Math.round((640 - cell * count) / 2);
+  ctx.fillStyle = "#0d3320";
+  for (let r = 0; r < count; r++)
+    for (let c = 0; c < count; c++)
+      if (qr.isDark(r, c)) ctx.fillRect(130 + start + c * cell, 270 + start + r * cell, cell, cell);
+
+  text("Scan to see our decorations", 1000, 46, "#0d3320");
+  text("Call / WhatsApp: +91 9160150042", 1080, 36, "#0d3320");
+}
+
+save.onclick = () => {
+  const a = document.createElement("a");
+  a.download = "anil-shop-qr-poster.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+};
+input.oninput = draw;
+draw();
+</script>
+</body>
+</html>

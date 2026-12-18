@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3320">
+<meta name="description" content="Anil Garfoor Supplier - Decoration Specialist, Rudravaram. Marriage, birthday and function decorations.">
+<title>Anil Garfoor Supplier | Decoration Specialist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <a class="logo-link" href="/admin" aria-label="Admin login"><img class="logo" src="images/logo.png" alt="Anil Decorations logo" width="144" height="192"></a>
+    <div class="brand">
+      <h1>Anil Garfoor Supplier</h1>
+      <p class="role"><svg class="orn" viewBox="0 0 60 16" aria-hidden="true"><path d="M0 8h40"/><path class="f" d="M48 8c-2-6-7-7-11-6 2 4 5 6 11 6Zm0 0c-2 6-7 7-11 6 2-4 5-6 11-6Zm11 0c-3-3-7-4-10-2 2 3 6 4 10 2Z"/></svg><span>DECORATION SPECIALIST</span><svg class="orn" viewBox="0 0 60 16" aria-hidden="true"><path d="M0 8h40"/><path class="f" d="M48 8c-2-6-7-7-11-6 2 4 5 6 11 6Zm0 0c-2 6-7 7-11 6 2-4 5-6 11-6Zm11 0c-3-3-7-4-10-2 2 3 6 4 10 2Z"/></svg></p>
+      <p class="tag">Making Your Moments More Special</p>
+    </div>
+    <img class="owner" src="images/owner.jpg" alt="Shop owner" width="203" height="231">
+  </header>
+
+  <nav class="cats" role="group" aria-label="Categories">
+    <button class="cat" data-cat="all" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>All</span></button>
+    <button class="cat" data-cat="marriage" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="7"/><path d="M9.5 8 8.5 5l1.5-2h4l1.5 2-1 3"/></svg><span>Marriage</span></button>
+    <button class="cat" data-cat="birthday" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V13h16v8M2.5 21h19M4 16.5q2 1.8 4 0t4 0 4 0 4 0M7 13V9h10v4M9.5 9V6M12 9V6M14.5 9V6M9.5 3.5v.3M12 3.5v.3M14.5 3.5v.3"/></svg><span>Birthday</span></button>
+    <button class="cat" data-cat="mangala" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18c-1 4-4.5 6-9 6s-8-2-9-6ZM8 21.5h8M12 10c-2-1.5-2-3 0-4.5s1.5-2.5 0-3.5c3 1.5 3.5 6 0 8Z"/></svg><span>Mangala Snanam</span></button>
+    <button class="cat" data-cat="engagement" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.5 3 8.5C3 5.8 5 4 7.5 4c2 0 3.5 1.2 4.5 2.8C13 5.2 14.5 4 16.5 4 19 4 21 5.8 21 8.5 21 14.5 12 20 12 20Z"/></svg><span>Engagement</span></button>
+    <button class="cat" data-cat="entrance_gate" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6" transform="rotate(180 12 12)"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6" transform="rotate(240 12 12)"/><ellipse cx="12" cy="5.8" rx="2.6" ry="3.6" transform="rotate(300 12 12)"/></svg><span>Entrance Gate</span></button>
+  </nav>
+
+  <section id="gallery" aria-label="Decoration gallery">
+    <div class="gallery-arrows" hidden>
+      <button id="galleryPrev" type="button" aria-label="Previous photos">&#8249;</button>
+      <button id="galleryNext" type="button" aria-label="Next photos">&#8250;</button>
+    </div>
+    <div class="photo-list"></div>
+    <p class="photo-counter" aria-live="polite" hidden></p>
+    <div class="empty" hidden><p></p><a target="_blank" rel="noopener">Ask for photos on WhatsApp</a></div>
+  </section>
+
+  <div class="bottom">
+    <section class="card" id="contact">
+      <h2><svg class="orn" viewBox="0 0 60 16" aria-hidden="true"><path d="M0 8h40"/><path class="f" d="M48 8c-2-6-7-7-11-6 2 4 5 6 11 6Zm0 0c-2 6-7 7-11 6 2-4 5-6 11-6Zm11 0c-3-3-7-4-10-2 2 3 6 4 10 2Z"/></svg><span>Contact Us</span><svg class="orn" viewBox="0 0 60 16" aria-hidden="true"><path d="M0 8h40"/><path class="f" d="M48 8c-2-6-7-7-11-6 2 4 5 6 11 6Zm0 0c-2 6-7 7-11 6 2-4 5-6 11-6Zm11 0c-3-3-7-4-10-2 2 3 6 4 10 2Z"/></svg></h2>
+      <div class="info">
+        <a class="row" href="tel:+919160150042"><span class="round"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg></span><span><b>Number</b>+91 9160150042</span></a>
+        <div class="row"><span class="round"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="f" fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg></span><address><b>Address</b># main road, masjid pakkana<br>Rudravaram (mdl),<br>Nandyal (dist), Andhra Pradesh</address></div>
+      </div>
+    </section>
+    <div class="actions">
+      <a class="act wa" href="https://wa.me/919160150042?text=Hello%2C%20I%20want%20to%20ask%20about%20decoration." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5Z"/><path class="f" d="M8.8 7.5c.3 0 .6 0 .8.5l.9 2.1-.8 1.1c.8 1.7 2.1 2.9 3.9 3.7l.9-1.1 2.1 1c.1 1.2-1 2.1-2.1 2.1-3.3 0-7.2-4-7.2-6.8 0-1.2.7-2.2 1.5-2.6Z"/></svg><span><b>WhatsApp</b><small>Chat with us</small></span><i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></i></a>
+      <a class="act call" href="tel:+919160150042"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span><b>Call Now</b><small>Speak with us</small></span><i><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></i></a>
+    </div>
+  </div>
+</main>
+
+<dialog class="viewer" aria-label="Photo">
+  <div class="stage"><img alt=""></div>
+  <button class="close" aria-label="Close">&times;</button><button class="back" aria-label="Previous photo">&#8249;</button><button class="forward" aria-label="Next photo">&#8250;</button><span class="count"></span>
+  <p class="note" role="status" hidden></p>
+  <div class="tools">
+    <button class="download"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download</button>
+    <button class="share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>
+    <button class="rotate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Rotate</button>
+  </div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>

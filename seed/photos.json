@@ -1,0 +1,344 @@
+[
+ {
+  "file": "marriage-1.jpg",
+  "thumb": "thumb-marriage-1.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 1"
+ },
+ {
+  "file": "birthday-1.jpg",
+  "thumb": "thumb-birthday-1.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 1"
+ },
+ {
+  "file": "engagement-1.jpg",
+  "thumb": "thumb-engagement-1.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 1"
+ },
+ {
+  "file": "marriage-2.jpg",
+  "thumb": "thumb-marriage-2.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 2"
+ },
+ {
+  "file": "marriage-3.jpg",
+  "thumb": "thumb-marriage-3.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 3"
+ },
+ {
+  "file": "marriage-4.jpg",
+  "thumb": "thumb-marriage-4.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 4"
+ },
+ {
+  "file": "marriage-5.jpg",
+  "thumb": "thumb-marriage-5.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 5"
+ },
+ {
+  "file": "marriage-6.jpg",
+  "thumb": "thumb-marriage-6.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 6"
+ },
+ {
+  "file": "marriage-7.jpg",
+  "thumb": "thumb-marriage-7.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 7"
+ },
+ {
+  "file": "marriage-8.jpg",
+  "thumb": "thumb-marriage-8.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 8"
+ },
+ {
+  "file": "marriage-9.jpg",
+  "thumb": "thumb-marriage-9.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 9"
+ },
+ {
+  "file": "marriage-10.jpg",
+  "thumb": "thumb-marriage-10.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 10"
+ },
+ {
+  "file": "marriage-11.jpg",
+  "thumb": "thumb-marriage-11.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 11"
+ },
+ {
+  "file": "marriage-12.jpg",
+  "thumb": "thumb-marriage-12.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 12"
+ },
+ {
+  "file": "marriage-13.jpg",
+  "thumb": "thumb-marriage-13.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration 13"
+ },
+ {
+  "file": "marriage.jpg",
+  "thumb": "marriage.jpg",
+  "category": "marriage",
+  "title": "Marriage decoration"
+ },
+ {
+  "file": "birthday-2.jpg",
+  "thumb": "thumb-birthday-2.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 2"
+ },
+ {
+  "file": "birthday-3.jpg",
+  "thumb": "thumb-birthday-3.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 3"
+ },
+ {
+  "file": "birthday-4.jpg",
+  "thumb": "thumb-birthday-4.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 4"
+ },
+ {
+  "file": "birthday-5.jpg",
+  "thumb": "thumb-birthday-5.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 5"
+ },
+ {
+  "file": "birthday-6.jpg",
+  "thumb": "thumb-birthday-6.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 6"
+ },
+ {
+  "file": "birthday-7.jpg",
+  "thumb": "thumb-birthday-7.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 7"
+ },
+ {
+  "file": "birthday-8.jpg",
+  "thumb": "thumb-birthday-8.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 8"
+ },
+ {
+  "file": "birthday-9.jpg",
+  "thumb": "thumb-birthday-9.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 9"
+ },
+ {
+  "file": "birthday-10.jpg",
+  "thumb": "thumb-birthday-10.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 10"
+ },
+ {
+  "file": "birthday-11.jpg",
+  "thumb": "thumb-birthday-11.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 11"
+ },
+ {
+  "file": "birthday-12.jpg",
+  "thumb": "thumb-birthday-12.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 12"
+ },
+ {
+  "file": "birthday-13.jpg",
+  "thumb": "thumb-birthday-13.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 13"
+ },
+ {
+  "file": "birthday-14.jpg",
+  "thumb": "thumb-birthday-14.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration 14"
+ },
+ {
+  "file": "birthday.jpg",
+  "thumb": "birthday.jpg",
+  "category": "birthday",
+  "title": "Birthday decoration"
+ },
+ {
+  "file": "engagement-2.jpg",
+  "thumb": "thumb-engagement-2.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 2"
+ },
+ {
+  "file": "engagement-3.jpg",
+  "thumb": "thumb-engagement-3.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 3"
+ },
+ {
+  "file": "engagement-4.jpg",
+  "thumb": "thumb-engagement-4.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 4"
+ },
+ {
+  "file": "engagement-5.jpg",
+  "thumb": "thumb-engagement-5.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 5"
+ },
+ {
+  "file": "engagement-6.jpg",
+  "thumb": "thumb-engagement-6.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 6"
+ },
+ {
+  "file": "engagement-7.jpg",
+  "thumb": "thumb-engagement-7.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 7"
+ },
+ {
+  "file": "engagement-8.jpg",
+  "thumb": "thumb-engagement-8.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 8"
+ },
+ {
+  "file": "engagement-9.jpg",
+  "thumb": "thumb-engagement-9.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 9"
+ },
+ {
+  "file": "engagement-10.jpg",
+  "thumb": "thumb-engagement-10.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 10"
+ },
+ {
+  "file": "engagement-11.jpg",
+  "thumb": "thumb-engagement-11.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 11"
+ },
+ {
+  "file": "engagement-12.jpg",
+  "thumb": "thumb-engagement-12.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 12"
+ },
+ {
+  "file": "engagement-13.jpg",
+  "thumb": "thumb-engagement-13.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 13"
+ },
+ {
+  "file": "engagement-14.jpg",
+  "thumb": "thumb-engagement-14.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 14"
+ },
+ {
+  "file": "engagement-15.jpg",
+  "thumb": "thumb-engagement-15.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 15"
+ },
+ {
+  "file": "engagement-16.jpg",
+  "thumb": "thumb-engagement-16.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 16"
+ },
+ {
+  "file": "engagement-17.jpg",
+  "thumb": "thumb-engagement-17.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 17"
+ },
+ {
+  "file": "engagement-18.jpg",
+  "thumb": "thumb-engagement-18.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 18"
+ },
+ {
+  "file": "engagement-19.jpg",
+  "thumb": "thumb-engagement-19.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 19"
+ },
+ {
+  "file": "engagement-20.jpg",
+  "thumb": "thumb-engagement-20.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration 20"
+ },
+ {
+  "file": "engagement.jpg",
+  "thumb": "engagement.jpg",
+  "category": "engagement",
+  "title": "Engagement decoration"
+ },
+ {
+  "file": "mangala-1-hd.jpg",
+  "thumb": "thumb-mangala-1-hd.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 1"
+ },
+ {
+  "file": "mangala-2-hd.jpg",
+  "thumb": "thumb-mangala-2-hd.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 2"
+ },
+ {
+  "file": "mangala-3-hd.jpg",
+  "thumb": "thumb-mangala-3-hd.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 3"
+ },
+ {
+  "file": "mangala-4.jpg",
+  "thumb": "thumb-mangala-4.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 4"
+ },
+ {
+  "file": "mangala-5.jpg",
+  "thumb": "thumb-mangala-5.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 5"
+ },
+ {
+  "file": "mangala-6.jpg",
+  "thumb": "thumb-mangala-6.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 6"
+ },
+ {
+  "file": "mangala-7.jpg",
+  "thumb": "thumb-mangala-7.jpg",
+  "category": "mangala",
+  "title": "Mangala Snanam decoration 7"
+ }
+]

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/admin/admin.css">
+<title>Create admin account</title>
+</head>
+<body class="center">
+<div class="box">
+  <img class="mark" src="/images/logo.png" alt="">
+  <h1>Create admin account</h1>
+  <form id="setup" style="display:grid;gap:14px">
+    <p>This works only once. It creates one account using the credentials saved in .env.</p>
+    <label>Setup key <input type="password" name="setupKey" required></label>
+    <button class="button">Create admin account</button>
+  </form>
+  <p class="message error" role="alert"></p>
+  <div id="result" hidden style="display:grid;gap:12px">
+    <p class="warning"><b>Save these now.</b> The passwords are shown only this one time.</p>
+    <div id="account" style="display:grid;gap:10px"></div>
+    <button class="button light" id="copyAll" type="button">Copy username and password</button>
+    <a class="button" href="/admin" style="display:grid;place-items:center;color:#fff;text-decoration:none">I saved them, go to login</a>
+  </div>
+</div>
+<script src="/admin/setup.js"></script>
+</body>
+</html>

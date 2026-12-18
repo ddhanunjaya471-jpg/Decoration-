@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/admin/admin.css">
+<title>Admin Dashboard</title>
+</head>
+<body>
+<header class="top">
+  <img class="avatar" src="/admin/profile.jpg" alt="Admin profile photo" width="112" height="112">
+  <h1>Anil Garfoor Supplier</h1>
+  <p>Admin: <b id="who"></b></p>
+</header>
+<nav class="tabs" aria-label="Dashboard">
+  <button data-tab="upload" aria-pressed="true">Upload Photos</button>
+  <button data-tab="manage" aria-pressed="false">Manage Photos</button>
+  <button data-tab="delete" aria-pressed="false">Delete Photos</button>
+  <button class="logout" id="logout">Logout</button>
+</nav>
+<main>
+  <p class="message" id="message" role="status"></p>
+
+  <section class="panel box" id="upload">
+    <h2>Upload Photos</h2>
+    <label>Category <select id="uploadCategory"></select></label>
+    <label class="drop">
+      <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple>
+      <b>Choose photos</b>
+      <span>You can select many at once (JPG, PNG, WEBP)</span>
+    </label>
+    <div class="previews" id="previews"></div>
+    <button class="button" id="send" disabled>Upload</button>
+  </section>
+
+  <section class="panel" id="manage" hidden>
+    <h2>Manage Photos</h2>
+    <label>Show category <select class="filter"></select></label>
+    <div class="grid"></div>
+  </section>
+
+  <section class="panel" id="delete" hidden>
+    <h2>Delete Photos</h2>
+    <label>Show category <select class="filter"></select></label>
+    <p>Tap photos to select them.</p>
+    <div class="grid"></div>
+    <div class="bar">
+      <button class="button light" id="selectAll">Select all</button>
+      <button class="button danger" id="deleteSelected" disabled>Delete</button>
+    </div>
+  </section>
+
+  <p><a href="/">&larr; View website</a></p>
+</main>
+
+<dialog id="confirm">
+  <h2>Delete photos?</h2>
+  <p></p>
+  <div>
+    <button class="button light" id="no">Cancel</button>
+    <button class="button danger" id="yes">Delete</button>
+  </div>
+</dialog>
+<script src="/admin/dashboard.js"></script>
+</body>
+</html>
