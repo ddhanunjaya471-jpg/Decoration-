@@ -1,21 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, IS_STATIC_PAGES } from '../services.js';
+import { api } from '../services.js';
 
 function Login() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
-
-  if (IS_STATIC_PAGES) {
-    return (
-      <div className="box">
-        <p className="message" role="status">
-          Admin login works only on the owner's computer, not on this public website.
-        </p>
-      </div>
-    );
-  }
 
   return (
     <form
