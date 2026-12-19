@@ -1,24 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, IS_STATIC_PAGES } from '../services.js';
+import { api } from '../services.js';
 
 function Login() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
-
-  if (IS_STATIC_PAGES) {
-    return (
-      <div className="box">
-        <img className="mark" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Anil Decorations logo" />
-        <h1>Admin Login</h1>
-        <p className="message" role="status">
-          Admin login works only on the owner's computer, not on this public website.
-        </p>
-        <a href={import.meta.env.BASE_URL}>&larr; Back to website</a>
-      </div>
-    );
-  }
 
   return (
     <form
