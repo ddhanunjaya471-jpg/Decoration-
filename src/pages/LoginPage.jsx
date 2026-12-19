@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../services.js';
+import { api, IS_STATIC_PAGES } from '../services.js';
 
 function Login() {
   const [message, setMessage] = useState('');
@@ -12,6 +12,10 @@ function Login() {
       className="box"
       onSubmit={async event => {
         event.preventDefault();
+        if (IS_STATIC_PAGES) {
+          setMessage('This website cannot verify admin sign-ins yet. Please contact the site owner.');
+          return;
+        }
         setBusy(true);
         setMessage('');
         try {
