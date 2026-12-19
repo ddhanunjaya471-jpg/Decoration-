@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { IS_STATIC_PAGES } from '../services.js';
 
 const BASE_URL = import.meta.env.BASE_URL;
 
@@ -10,10 +11,11 @@ function Ornament() {
 }
 
 function Header() {
+  const logo = <img className="logo" src={`${BASE_URL}images/logo.png`} alt="Anil Decorations logo" />;
   return <header className="head">
-    <a className="logo-link" href={`${BASE_URL}#/admin`} aria-label="Admin login">
-      <img className="logo" src={`${BASE_URL}images/logo.png`} alt="Anil Decorations logo" />
-    </a>
+    {IS_STATIC_PAGES
+      ? <div className="logo-link">{logo}</div>
+      : <a className="logo-link" href={`${BASE_URL}#/admin`} aria-label="Admin login">{logo}</a>}
     <div className="brand">
       <h1>Anil Garfoor Supplier</h1>
       <p className="role"><Ornament /><span>DECORATION SPECIALIST</span><Ornament /></p>

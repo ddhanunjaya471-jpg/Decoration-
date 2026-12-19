@@ -8,6 +8,7 @@ export const cats = {
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 const IS_GITHUB_PAGES = import.meta.env.BASE_URL === '/Decoration-/';
+export const IS_STATIC_PAGES = IS_GITHUB_PAGES && !API_BASE_URL;
 
 function apiOrigin() {
   let url;
