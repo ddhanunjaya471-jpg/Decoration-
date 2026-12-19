@@ -47,7 +47,7 @@ function SetupPage() {
       <div className="account"><b>Admin account</b><span>Username:</span><code>{account.username}</code><span>Password:</span><code>{account.password}</code></div>
       <button className="button light" type="button" onClick={copyCredentials}>{copied ? 'Copied' : 'Copy username and password'}</button>
       {message && <p className="message error" role="alert">{message}</p>}
-      <a className="button" href={`${import.meta.env.BASE_URL}admin`} style={{ display: 'grid', placeItems: 'center', color: '#fff', textDecoration: 'none' }}>Go to login</a>
+      <a className="button" href={`${import.meta.env.BASE_URL}#/admin`} style={{ display: 'grid', placeItems: 'center', color: '#fff', textDecoration: 'none' }}>Go to login</a>
     </div>}
   </div>;
 }
