@@ -13,6 +13,7 @@ const PASSWORD = randomBytes(24).toString("base64url");
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const SETUP_KEY = randomBytes(32).toString("base64url");
 const PHOTO_ID = "507f1f77bcf86cd799439011";
+const PAGES_ORIGIN = "https://ddhanunjaya471-jpg.github.io";
 
 async function createHarness(t, options = {}) {
   const calls = { listPhotos: [], deletes: [], uploads: [] };
@@ -64,6 +65,7 @@ async function createHarness(t, options = {}) {
     adminUsername: USERNAME,
     adminPassword: options.adminPassword || PASSWORD,
     production: Boolean(options.production),
+    frontendOrigin: options.frontendOrigin,
   });
   const server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -209,6 +211,56 @@ test("production responses include security headers and HSTS on secure requests"
   assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
   assert.equal(response.headers.get("strict-transport-security"), "max-age=31536000");
   assert.equal(insecureResponse.headers.get("strict-transport-security"), null);
+});
+
+test("GitHub Pages preflight allows credentialed API requests", async t => {
+  const harness = await createHarness(t, { production: true });
+  const response = await fetch(`${harness.baseUrl}/api/login`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: PAGES_ORIGIN,
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type",
+    },
+  });
+
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get("access-control-allow-origin"), PAGES_ORIGIN);
+  assert.equal(response.headers.get("access-control-allow-credentials"), "true");
+});
+
+test("production login sets a secure cross-site session cookie for GitHub Pages", async t => {
+  const harness = await createHarness(t, { production: true });
+  const response = await fetch(`${harness.baseUrl}/api/login`, {
+    method: "POST",
+    headers: {
+      Origin: PAGES_ORIGIN,
+      "X-Forwarded-Proto": "https",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ username: USERNAME, password: PASSWORD }),
+  });
+  const cookie = response.headers.get("set-cookie");
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), PAGES_ORIGIN);
+  assert.match(cookie, /SameSite=None/i);
+  assert.match(cookie, /Secure/i);
+});
+
+test("cross-origin API requests are rejected unless their origin is allowed", async t => {
+  const harness = await createHarness(t, { production: true });
+  const response = await fetch(`${harness.baseUrl}/api/login`, {
+    method: "POST",
+    headers: {
+      Origin: "https://untrusted.example",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ username: USERNAME, password: PASSWORD }),
+  });
+
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).error, "Origin not allowed.");
 });
 
 test("missing photo image data returns 404", async t => {

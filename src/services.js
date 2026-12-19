@@ -6,6 +6,31 @@ export const cats = {
   entrance_gate: 'Entrance Gate',
 };
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const IS_GITHUB_PAGES = import.meta.env.BASE_URL === '/Decoration-/';
+
+function apiOrigin() {
+  let url;
+  try {
+    url = new URL(API_BASE_URL);
+  } catch {
+    throw new Error('VITE_API_URL must be a public HTTPS origin without credentials or a path.');
+  }
+  const localDevelopment = !IS_GITHUB_PAGES
+    && url.protocol === 'http:'
+    && ['localhost', '127.0.0.1'].includes(url.hostname);
+  if (url.username || url.password || url.pathname !== '/' || url.search || url.hash
+      || (url.protocol !== 'https:' && !localDevelopment)) {
+    throw new Error('VITE_API_URL must be a public HTTPS origin without credentials or a path.');
+  }
+  return url.origin;
+}
+
+export function apiUrl(path) {
+  if (typeof path !== 'string' || !API_BASE_URL || /^[a-z][a-z\d+.-]*:/i.test(path)) return path;
+  return new URL(path, `${apiOrigin()}/`).href;
+}
+
 export function photoPage(value, { page = 1, limit = 60, category } = {}) {
   if (Array.isArray(value)) {
     const photos = category ? value.filter(photo => photo.category === category) : value;
@@ -27,7 +52,14 @@ export function photoPage(value, { page = 1, limit = 60, category } = {}) {
       || !Number.isSafeInteger(value.totalPages) || value.totalPages < 1) {
     throw new Error('The photo API returned an unsupported response. Restart the backend and try again.');
   }
-  return value;
+  return {
+    ...value,
+    photos: value.photos.map(photo => ({
+      ...photo,
+      file: apiUrl(photo.file),
+      small: apiUrl(photo.small),
+    })),
+  };
 }
 
 const pendingGets = new Map();
@@ -48,11 +80,19 @@ export async function api(url, options) {
 }
 
 async function requestApi(url, options) {
+  if (IS_GITHUB_PAGES && !API_BASE_URL && url.startsWith('/api/')) {
+    throw new Error('The backend URL is not configured for GitHub Pages. Set VITE_API_URL to your deployed backend HTTPS origin.');
+  }
+  const requestUrl = apiUrl(url);
   let response;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    response = await fetch(url, { ...options, signal: options?.signal || controller.signal });
+    response = await fetch(requestUrl, {
+      credentials: 'include',
+      ...options,
+      signal: options?.signal || controller.signal,
+    });
   } catch (error) {
     if (error.name === 'AbortError') {
       throw new Error('The request timed out. Check the backend and MongoDB connection, then try again.');

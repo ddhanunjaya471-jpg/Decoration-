@@ -28,7 +28,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          VITE_STATIC_GALLERY: 'true'
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
       - name: Include static site assets
         run: |
           mkdir -p public/build/images public/build/seed/photos public/build/fonts

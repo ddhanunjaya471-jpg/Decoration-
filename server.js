@@ -7,7 +7,16 @@ const { createApp } = require("./app");
 try { process.loadEnvFile(); } catch { /* no .env file: the host gives the settings */ }
 
 async function start() {
-  const { MONGODB_URI, SESSION_SECRET, SETUP_KEY, ADMIN_USERNAME, ADMIN_PASSWORD, NODE_ENV, PORT = 3000 } = process.env;
+  const {
+    MONGODB_URI,
+    SESSION_SECRET,
+    SETUP_KEY,
+    ADMIN_USERNAME,
+    ADMIN_PASSWORD,
+    FRONTEND_ORIGIN,
+    NODE_ENV,
+    PORT = 3000,
+  } = process.env;
   if (!MONGODB_URI || !SESSION_SECRET || SESSION_SECRET.length < 32
       || !ADMIN_USERNAME || !/^[a-z0-9_-]{3,32}$/i.test(ADMIN_USERNAME)
       || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 16) {
@@ -35,6 +44,7 @@ async function start() {
     adminUsername: ADMIN_USERNAME,
     adminPassword: ADMIN_PASSWORD,
     production: NODE_ENV === "production",
+    frontendOrigin: FRONTEND_ORIGIN,
   });
   app.listen(PORT, () => console.log("Website running on http://localhost:" + PORT));
 }

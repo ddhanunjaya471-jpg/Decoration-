@@ -71,15 +71,17 @@ Uploads are limited to 15 MB and 40 megapixels per photo, 30 attempts per client
 
 ## GitHub Pages (static website only)
 
-The GitHub Pages workflow builds the React site at the `/Decoration-/` project path and includes the saved gallery photos and public images. In the repository's **Settings > Pages**, choose **GitHub Actions** as the build and deployment source.
+The GitHub Pages workflow builds the React site at the `/Decoration-/` project path and includes the saved gallery photos and public images. This repository also has an `npm run deploy` command that publishes `public/build` to the `gh-pages` branch. Choose only one deployment method in **Settings > Pages**: **GitHub Actions**, or **Deploy from a branch** with `gh-pages` and `/(root)`. If using the branch method, disable the `Deploy GitHub Pages` workflow so the two methods do not compete.
 
-GitHub Pages cannot run the Express API or connect to MongoDB. The public gallery uses the bundled project photos there; admin login, uploads, database-backed gallery updates, and other API operations require the Node.js deployment described below. Do not put database credentials or other secrets in `VITE_*` variables because frontend build variables are public.
+GitHub Pages cannot run the Express API or connect to MongoDB. To connect the Pages frontend to the Render backend, add the repository Actions variable `VITE_API_URL` with the backend's HTTPS origin (for example, `https://your-service.onrender.com`, without a trailing slash). The workflow passes that public URL into the frontend build; when it is unset, the site uses the saved photos and explains that admin APIs need a backend URL. For branch deployment, set `VITE_API_URL` in the local build environment (for example, an untracked `.env.production.local`) before running `npm run deploy`.
+
+On Render, set `FRONTEND_ORIGIN` to `https://ddhanunjaya471-jpg.github.io`. The backend allows credentialed requests only from that origin (and its own same-origin pages), and production session cookies use `SameSite=None; Secure` for cross-site requests. Do not put database credentials or other secrets in `VITE_*` variables because frontend build variables are public.
 
 ## Step 4: Put the full application online (Render, free)
 1. Upload this folder to a **private** GitHub repository (`.env` and `node_modules` are skipped automatically).
 2. On render.com: **New > Web Service**, pick the repository.
 3. Build command: `npm install && npm run build`   Start command: `npm start`
-4. Add environment variables: `MONGODB_URI`, a newly generated `SESSION_SECRET` (32+ characters), `SETUP_KEY` (32+ characters until initial setup), `ADMIN_USERNAME`, `ADMIN_PASSWORD` (16+ characters and at most 72 UTF-8 bytes), and `NODE_ENV` = `production`.
+4. Add environment variables: `MONGODB_URI`, a newly generated `SESSION_SECRET` (32+ characters), `SETUP_KEY` (32+ characters until initial setup), `ADMIN_USERNAME`, `ADMIN_PASSWORD` (16+ characters and at most 72 UTF-8 bytes), `FRONTEND_ORIGIN` = `https://ddhanunjaya471-jpg.github.io`, and `NODE_ENV` = `production`.
 5. Open your new address. Make a new QR code at `your-address/qr.html`.
 
 The free plan sleeps when nobody visits, so the first open can take about a minute.

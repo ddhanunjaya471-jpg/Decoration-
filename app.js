@@ -11,6 +11,7 @@ const CATEGORIES = {
   marriage: "Marriage", birthday: "Birthday", mangala: "Mangala Snanam",
   engagement: "Engagement", entrance_gate: "Entrance Gate",
 };
+const DEFAULT_FRONTEND_ORIGIN = "https://ddhanunjaya471-jpg.github.io";
 
 // used when a username is wrong, so both mistakes take the same time
 const FAKE_HASH = bcrypt.hashSync("not-a-real-password", 12);
@@ -20,15 +21,48 @@ function sameText(a, b) {
   return crypto.timingSafeEqual(hash(a), hash(b));
 }
 
-function createApp({ store, sessionStore, sessionSecret, setupKey, adminUsername, adminPassword, production }) {
+function createApp({
+  store,
+  sessionStore,
+  sessionSecret,
+  setupKey,
+  adminUsername,
+  adminPassword,
+  production,
+  frontendOrigin = DEFAULT_FRONTEND_ORIGIN,
+}) {
   const app = express();
   const adminFile = name => path.join(__dirname, "admin", name);
   const photoPageSize = 60;
   const maxPhotoPageSize = 100;
   let activeUploads = 0;
+  const allowedOrigins = new Set([frontendOrigin]);
+  if (!production) {
+    allowedOrigins.add("http://localhost:5173");
+    allowedOrigins.add("http://127.0.0.1:5173");
+  }
 
   app.disable("x-powered-by");
   if (production) app.set("trust proxy", 1); // needed on Render for secure cookies
+  app.use((req, res, next) => {
+    const origin = req.get("Origin");
+    const sameOrigin = `${req.protocol}://${req.get("host")}`;
+    if (origin && origin !== sameOrigin && !allowedOrigins.has(origin)) {
+      return res.status(403).json({ error: "Origin not allowed." });
+    }
+    if (origin) {
+      res.set("Access-Control-Allow-Origin", origin);
+      res.set("Access-Control-Allow-Credentials", "true");
+      res.vary("Origin");
+    }
+    if (req.method === "OPTIONS") {
+      if (!origin) return res.sendStatus(403);
+      res.set("Access-Control-Allow-Methods", "GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS");
+      res.set("Access-Control-Allow-Headers", req.get("Access-Control-Request-Headers") || "Content-Type");
+      return res.sendStatus(204);
+    }
+    next();
+  });
   app.use((req, res, next) => {
     res.set("X-Content-Type-Options", "nosniff");
     res.set("X-Frame-Options", "DENY");
@@ -50,7 +84,7 @@ function createApp({ store, sessionStore, sessionSecret, setupKey, adminUsername
     store: sessionStore,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: "strict", secure: production, maxAge: 8 * 60 * 60 * 1000 },
+    cookie: { httpOnly: true, sameSite: production ? "none" : "strict", secure: production, maxAge: 8 * 60 * 60 * 1000 },
   }));
 
   // ---------- customer website ----------

@@ -5,7 +5,8 @@ import savedPhotos from '../../seed/photos.json';
 const categoryPosition=Object.fromEntries(Object.keys(cats).map((key,index)=>[key,index]));
 const PHOTO_PAGE_SIZE=60;
 const BASE_URL=import.meta.env.BASE_URL;
-const STATIC_GALLERY=import.meta.env.VITE_STATIC_GALLERY==='true';
+const STATIC_GALLERY=import.meta.env.VITE_STATIC_GALLERY==='true'
+ || (import.meta.env.BASE_URL==='/Decoration-/'&&!import.meta.env.VITE_API_URL);
 function CategoryIcon({category}) {
   const paths = {
     all: <><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,
