@@ -11,7 +11,7 @@ function Ornament() {
 
 function Header() {
   return <header className="head">
-    <a className="logo-link" href={`${BASE_URL}#/admin`} aria-label="Admin login">
+    <a className="logo-link" href="#/admin" aria-label="Admin login">
       <img className="logo" src={`${BASE_URL}images/logo.png`} alt="Anil Decorations logo" />
     </a>
     <div className="brand">
